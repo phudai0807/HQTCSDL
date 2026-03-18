@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourcePerFileMappings">
-    <file url="file://$PROJECT_DIR$/Quan-tri-mang/backend/src/main/java/com/network/management/sql/Script tao du lieu().sql" value="0708be96-53d9-40f6-946b-e3d4d6984462" />
-    <file url="file://$PROJECT_DIR$/Quan-tri-mang/backend/src/main/java/com/network/management/sql/database-setup.sql" value="0708be96-53d9-40f6-946b-e3d4d6984462" />
+    <file url="file://$PROJECT_DIR$/Quan-tri-mang/backend/src/main/java/com/network/management/sql/Script tao du lieu().sql" value="b673d5fc-a98c-49a6-9583-ebf051a57305" />
+    <file url="file://$PROJECT_DIR$/Quan-tri-mang/backend/src/main/java/com/network/management/sql/database-setup.sql" value="b673d5fc-a98c-49a6-9583-ebf051a57305" />
   </component>
 </project>
