@@ -1,4 +1,4 @@
-﻿USE IT_Asset_Management;
+﻿USE QL_Internet;
 GO
 
 -- =======================================================================
@@ -11,6 +11,7 @@ INSERT INTO BUILDING (building_name) VALUES
                                          (N'Chi nhánh Đồng Nai'), (N'Văn phòng đại diện Tokyo'), (N'Trung tâm R&D Quận 9'), (N'Chi nhánh Quảng Ninh'), (N'Chi nhánh Thanh Hóa'),
                                          (N'Chi nhánh Nghệ An'), (N'Chi nhánh Vũng Tàu'), (N'Chi nhánh Bắc Ninh'), (N'Chi nhánh Thái Nguyên'), (N'Trung tâm Đào tạo Nội bộ');
 
+-- Đã giữ nguyên manufacturer_name theo ERD mới của bạn
 INSERT INTO MANUFACTURER (manufacturer_name, website_support) VALUES
                                                                   (N'Cisco', N'support.cisco.com'), (N'Dell', N'dell.com/support'), (N'HP', N'support.hp.com'), (N'Juniper', N'support.juniper.net'), (N'Fortinet', N'support.fortinet.com'),
                                                                   (N'Palo Alto', N'paloaltonetworks.com'), (N'Aruba', N'arubanetworks.com'), (N'Lenovo', N'support.lenovo.com'), (N'Apple', N'support.apple.com'), (N'Asus', N'asus.com/support'),
@@ -63,17 +64,17 @@ INSERT INTO EMPLOYEE (employee_code, employee_name, department_id) VALUES
                                                                        (N'EMP011', N'Ngô Hữu Phước', 10), (N'EMP012', N'Dương Thùy Linh', 11), (N'EMP013', N'Lý Công Uẩn', 12), (N'EMP014', N'Vương Phi Hồng', 13), (N'EMP015', N'Trịnh Xuân Thanh', 14),
                                                                        (N'EMP016', N'Mai Phương Thúy', 15), (N'EMP017', N'Đinh La Thăng', 16), (N'EMP018', N'Lâm Xung', 17), (N'EMP019', N'Phùng Hưng', 18), (N'EMP020', N'Tô Hiến Thành', 19);
 
-INSERT INTO SUBNET (network_address, subnet_mask, gateway, vlan_id) VALUES
-                                                                        (N'192.168.10.0', N'255.255.255.0', N'192.168.10.1', 1), (N'192.168.20.0', N'255.255.255.0', N'192.168.20.1', 2),
-                                                                        (N'192.168.30.0', N'255.255.255.0', N'192.168.30.1', 3), (N'192.168.40.0', N'255.255.255.0', N'192.168.40.1', 4),
-                                                                        (N'192.168.50.0', N'255.255.255.0', N'192.168.50.1', 5), (N'192.168.60.0', N'255.255.255.0', N'192.168.60.1', 6),
-                                                                        (N'192.168.70.0', N'255.255.255.0', N'192.168.70.1', 7), (N'192.168.80.0', N'255.255.255.0', N'192.168.80.1', 8),
-                                                                        (N'192.168.90.0', N'255.255.255.0', N'192.168.90.1', 9), (N'10.10.100.0', N'255.255.255.0', N'10.10.100.1', 10),
-                                                                        (N'10.10.110.0', N'255.255.255.0', N'10.10.110.1', 11), (N'10.10.120.0', N'255.255.255.0', N'10.10.120.1', 12),
-                                                                        (N'10.10.130.0', N'255.255.255.0', N'10.10.130.1', 13), (N'172.16.140.0', N'255.255.254.0', N'172.16.140.1', 14),
-                                                                        (N'192.168.150.0', N'255.255.255.0', N'192.168.150.1', 15), (N'10.1.160.0', N'255.255.255.240', N'10.1.160.1', 16),
-                                                                        (N'10.2.170.0', N'255.255.255.0', N'10.2.170.1', 17), (N'10.3.180.0', N'255.255.255.0', N'10.3.180.1', 18),
-                                                                        (N'10.4.190.0', N'255.255.255.0', N'10.4.190.1', 19), (N'10.0.0.0', N'255.255.255.0', N'10.0.0.1', 20);
+INSERT INTO SUBNET (network_address, subnetmask, gateway, vlan_id) VALUES
+                                                                       (N'192.168.10.0', N'255.255.255.0', N'192.168.10.1', 1), (N'192.168.20.0', N'255.255.255.0', N'192.168.20.1', 2),
+                                                                       (N'192.168.30.0', N'255.255.255.0', N'192.168.30.1', 3), (N'192.168.40.0', N'255.255.255.0', N'192.168.40.1', 4),
+                                                                       (N'192.168.50.0', N'255.255.255.0', N'192.168.50.1', 5), (N'192.168.60.0', N'255.255.255.0', N'192.168.60.1', 6),
+                                                                       (N'192.168.70.0', N'255.255.255.0', N'192.168.70.1', 7), (N'192.168.80.0', N'255.255.255.0', N'192.168.80.1', 8),
+                                                                       (N'192.168.90.0', N'255.255.255.0', N'192.168.90.1', 9), (N'10.10.100.0', N'255.255.255.0', N'10.10.100.1', 10),
+                                                                       (N'10.10.110.0', N'255.255.255.0', N'10.10.110.1', 11), (N'10.10.120.0', N'255.255.255.0', N'10.10.120.1', 12),
+                                                                       (N'10.10.130.0', N'255.255.255.0', N'10.10.130.1', 13), (N'172.16.140.0', N'255.255.254.0', N'172.16.140.1', 14),
+                                                                       (N'192.168.150.0', N'255.255.255.0', N'192.168.150.1', 15), (N'10.1.160.0', N'255.255.255.240', N'10.1.160.1', 16),
+                                                                       (N'10.2.170.0', N'255.255.255.0', N'10.2.170.1', 17), (N'10.3.180.0', N'255.255.255.0', N'10.3.180.1', 18),
+                                                                       (N'10.4.190.0', N'255.255.255.0', N'10.4.190.1', 19), (N'10.0.0.0', N'255.255.255.0', N'10.0.0.1', 20);
 
 -- =======================================================================
 -- 3. INSERT DỮ LIỆU CÁC BẢNG MỨC 2 & 3 (Vị trí chi tiết & Thiết bị)
@@ -88,29 +89,31 @@ INSERT INTO DETAILED_LOCATION (room_name, floor_id) VALUES
                                                         (N'Khu vực Kho xưởng', 14), (N'Phòng Kỹ thuật - CN Hải Phòng', 15), (N'Phòng Server - CN Đà Nẵng', 11),
                                                         (N'Phòng Đào tạo 1', 20), (N'Tủ Rack tầng 1 - CN Cần Thơ', 16);
 
-INSERT INTO DEVICE (hostname, device_status, device_model, manufacturer_id, device_type_id, detailed_location_id, supplier_id) VALUES
-                                                                                                                                   (N'RTR-CORE-01', N'Online', N'Cisco ISR 4451', 1, 1, 1, 1), (N'SW-CORE-01', N'Online', N'Cisco Nexus 9300', 1, 2, 1, 1),
-                                                                                                                                   (N'FW-EDGE-01', N'Online', N'FortiGate 200F', 5, 4, 1, 2), (N'SRV-DC-01', N'Online', N'Dell PowerEdge R740', 2, 5, 9, 3),
-                                                                                                                                   (N'SRV-DB-01', N'Online', N'HP ProLiant DL380 Gen10', 3, 5, 10, 4), (N'SW-ACC-F2', N'Online', N'Cisco Catalyst 9200', 1, 3, 3, 1),
-                                                                                                                                   (N'SW-ACC-F3', N'Online', N'Aruba 2930F', 7, 3, 4, 1), (N'PC-IT-001', N'In Use', N'Dell OptiPlex 7090', 2, 6, 7, 5),
-                                                                                                                                   (N'LAP-MNG-001', N'In Use', N'Lenovo ThinkPad X1', 8, 7, 6, 6), (N'LAP-SAL-001', N'In Use', N'Asus ExpertBook', 10, 7, 15, 6),
-                                                                                                                                   (N'PRN-ACC-01', N'Online', N'HP LaserJet Pro M404dn', 3, 8, 14, 5), (N'AP-WIFI-01', N'Online', N'Ubiquiti UniFi UAP-AC-Pro', 13, 9, 13, 7),
-                                                                                                                                   (N'NAS-STG-01', N'Online', N'Synology DS920+', 1, 10, 8, 5), (N'CAM-ENT-01', N'Online', N'Hikvision DS-2CD2143', 1, 13, 13, 8),
-                                                                                                                                   (N'UPS-SRV-01', N'Online', N'APC Smart-UPS 3000VA', 1, 14, 1, 1), (N'PHONE-IT-01', N'In Use', N'Cisco IP Phone 7821', 1, 12, 7, 1),
-                                                                                                                                   (N'RTR-BRANCH-01', N'Online', N'MikroTik RB4011', 12, 1, 18, 9), (N'SW-BRANCH-01', N'Online', N'Cisco Catalyst 1000', 1, 3, 18, 9),
-                                                                                                                                   (N'PC-HR-001', N'In Use', N'Dell OptiPlex 3080', 2, 6, 14, 5), (N'LAP-IT-001', N'Offline', N'MacBook Pro 14', 9, 7, 8, 6);
+-- [SỬA]: Đổi device_model thành serial_number và thay thế data tương ứng
+INSERT INTO DEVICE (hostname, device_status, serial_number, manufacturer_id, device_type_id, detailed_location_id, supplier_id) VALUES
+                                                                                                                                    (N'RTR-CORE-01', N'Online', N'SN-CISC-4451-01', 1, 1, 1, 1), (N'SW-CORE-01', N'Online', N'SN-CISC-9300-01', 1, 2, 1, 1),
+                                                                                                                                    (N'FW-EDGE-01', N'Online', N'SN-FORTI-200F-01', 5, 4, 1, 2), (N'SRV-DC-01', N'Online', N'SN-DELL-R740-01', 2, 5, 9, 3),
+                                                                                                                                    (N'SRV-DB-01', N'Online', N'SN-HP-DL380-01', 3, 5, 10, 4), (N'SW-ACC-F2', N'Online', N'SN-CISC-9200-01', 1, 3, 3, 1),
+                                                                                                                                    (N'SW-ACC-F3', N'Online', N'SN-ARUB-2930-01', 7, 3, 4, 1), (N'PC-IT-001', N'In Use', N'SN-DELL-7090-01', 2, 6, 7, 5),
+                                                                                                                                    (N'LAP-MNG-001', N'In Use', N'SN-LENO-X1-01', 8, 7, 6, 6), (N'LAP-SAL-001', N'In Use', N'SN-ASUS-EXP-01', 10, 7, 15, 6),
+                                                                                                                                    (N'PRN-ACC-01', N'Online', N'SN-HP-M404-01', 3, 8, 14, 5), (N'AP-WIFI-01', N'Online', N'SN-UBIQ-ACPRO-01', 13, 9, 13, 7),
+                                                                                                                                    (N'NAS-STG-01', N'Online', N'SN-SYNO-DS920-01', 1, 10, 8, 5), (N'CAM-ENT-01', N'Online', N'SN-HIKV-2CD-01', 1, 13, 13, 8),
+                                                                                                                                    (N'UPS-SRV-01', N'Online', N'SN-APC-3000-01', 1, 14, 1, 1), (N'PHONE-IT-01', N'In Use', N'SN-CISC-7821-01', 1, 12, 7, 1),
+                                                                                                                                    (N'RTR-BRANCH-01', N'Online', N'SN-MIKRO-4011-01', 12, 1, 18, 9), (N'SW-BRANCH-01', N'Online', N'SN-CISC-1000-01', 1, 3, 18, 9),
+                                                                                                                                    (N'PC-HR-001', N'In Use', N'SN-DELL-3080-01', 2, 6, 14, 5), (N'LAP-IT-001', N'Offline', N'SN-MAC-14-01', 9, 7, 8, 6);
 
 -- =======================================================================
 -- 4. INSERT DỮ LIỆU CÁC BẢNG MỨC 4 (Giao diện, Phân bổ, Bảo trì)
 -- =======================================================================
 
-INSERT INTO DEVICE_ALLOCATION (device_id, employee_id, allocate_date, recall_date) VALUES
-                                                                                       (8, 1, '2023-01-10', NULL), (9, 20, '2023-02-15', NULL), (10, 5, '2023-03-20', NULL), (19, 3, '2023-04-05', NULL),
-                                                                                       (20, 2, '2023-05-10', '2024-01-10'), (16, 1, '2023-01-15', NULL), (8, 2, '2022-01-10', '2023-01-05'),
-                                                                                       (4, 1, '2022-06-01', NULL), (5, 1, '2022-06-01', NULL), (10, 6, '2022-03-20', '2023-03-15'),
-                                                                                       (11, 4, '2023-06-01', NULL), (9, 19, '2022-02-15', '2023-02-10'), (19, 4, '2022-04-05', '2023-04-01'),
-                                                                                       (8, 11, '2021-01-10', '2022-01-05'), (10, 15, '2021-03-20', '2022-03-15'), (16, 2, '2022-01-15', '2023-01-10'),
-                                                                                       (20, 1, '2024-01-15', NULL), (19, 13, '2021-04-05', '2022-04-01'), (9, 18, '2021-02-15', '2022-02-10'), (10, 14, '2020-03-20', '2021-03-15');
+-- [SỬA]: Đổi allocate_date thành actived_date
+INSERT INTO DEVICE_ALLOCATION (device_id, employee_id, active_date, recall_date) VALUES
+                                                                                     (8, 1, '2023-01-10', NULL), (9, 20, '2023-02-15', NULL), (10, 5, '2023-03-20', NULL), (19, 3, '2023-04-05', NULL),
+                                                                                     (20, 2, '2023-05-10', '2024-01-10'), (16, 1, '2023-01-15', NULL), (8, 2, '2022-01-10', '2023-01-05'),
+                                                                                     (4, 1, '2022-06-01', NULL), (5, 1, '2022-06-01', NULL), (10, 6, '2022-03-20', '2023-03-15'),
+                                                                                     (11, 4, '2023-06-01', NULL), (9, 19, '2022-02-15', '2023-02-10'), (19, 4, '2022-04-05', '2023-04-01'),
+                                                                                     (8, 11, '2021-01-10', '2022-01-05'), (10, 15, '2021-03-20', '2022-03-15'), (16, 2, '2022-01-15', '2023-01-10'),
+                                                                                     (20, 1, '2024-01-15', NULL), (19, 13, '2021-04-05', '2022-04-01'), (9, 18, '2021-02-15', '2022-02-10'), (10, 14, '2020-03-20', '2021-03-15');
 
 INSERT INTO MAINTENANCE_LOG (device_id, maintenance_date, maintenance_content, maintenance_employee) VALUES
                                                                                                          (1, '2023-06-15', N'Nâng cấp Firmware iOS lên bản 16.12', N'Nguyễn Trọng Tài'), (3, '2023-07-20', N'Cập nhật Rule Firewall định kỳ', N'Trần Tuấn Anh'),
@@ -124,24 +127,33 @@ INSERT INTO MAINTENANCE_LOG (device_id, maintenance_date, maintenance_content, m
                                                                                                          (7, '2023-11-12', N'Backup cấu hình định kỳ', N'Trần Tuấn Anh'), (10, '2023-12-20', N'Cài đặt phần mềm Misa', N'Nguyễn Trọng Tài'),
                                                                                                          (16, '2024-01-25', N'Đổi tên hiển thị trên màn hình IP Phone', N'Trần Tuấn Anh'), (1, '2024-02-28', N'Kiểm tra băng thông cổng WAN', N'Nguyễn Trọng Tài');
 
+-- 1. CHÈN DỮ LIỆU BẢNG INTERFACE (20 dòng)
 INSERT INTO INTERFACE (interface_name, mac_port, port_status, device_id) VALUES
-                                                                             (N'GigabitEthernet0/0/0', N'AA:BB:CC:DD:EE:01', N'Up', 1), (N'GigabitEthernet0/0/1', N'AA:BB:CC:DD:EE:02', N'Up', 1),
-                                                                             (N'Eth1/1', N'AA:BB:CC:DD:EE:03', N'Up', 2), (N'Eth1/2', N'AA:BB:CC:DD:EE:04', N'Up', 2), (N'Eth1/24', N'AA:BB:CC:DD:EE:05', N'Up', 2),
-                                                                             (N'WAN1', N'AA:BB:CC:DD:EE:06', N'Up', 3), (N'LAN1', N'AA:BB:CC:DD:EE:07', N'Up', 3),
-                                                                             (N'eth0', N'AA:BB:CC:DD:EE:08', N'Up', 4), (N'eth1', N'AA:BB:CC:DD:EE:09', N'Down', 4),
-                                                                             (N'eth0', N'AA:BB:CC:DD:EE:10', N'Up', 5), (N'GigabitEthernet1/0/1', N'AA:BB:CC:DD:EE:11', N'Up', 6),
-                                                                             (N'GigabitEthernet1/0/24', N'AA:BB:CC:DD:EE:12', N'Up', 6), (N'Port 1', N'AA:BB:CC:DD:EE:13', N'Up', 7),
-                                                                             (N'Ethernet', N'AA:BB:CC:DD:EE:14', N'Up', 8), (N'Wi-Fi', N'AA:BB:CC:DD:EE:15', N'Up', 9),
-                                                                             (N'Ethernet', N'AA:BB:CC:DD:EE:16', N'Up', 10), (N'Ethernet', N'AA:BB:CC:DD:EE:17', N'Up', 11),
-                                                                             (N'LAN', N'AA:BB:CC:DD:EE:18', N'Up', 12), (N'eth0', N'AA:BB:CC:DD:EE:19', N'Up', 13),
+                                                                             (N'GigabitEthernet0/0/0', N'AA:BB:CC:DD:EE:01', N'Up', 1),
+                                                                             (N'GigabitEthernet0/0/1', N'AA:BB:CC:DD:EE:02', N'Up', 1),
+                                                                             (N'Eth1/1', N'AA:BB:CC:DD:EE:03', N'Up', 2),
+                                                                             (N'Eth1/2', N'AA:BB:CC:DD:EE:04', N'Up', 2),
+                                                                             (N'Eth1/24', N'AA:BB:CC:DD:EE:05', N'Up', 2),
+                                                                             (N'WAN1', N'AA:BB:CC:DD:EE:06', N'Up', 3),
+                                                                             (N'LAN1', N'AA:BB:CC:DD:EE:07', N'Up', 3),
+                                                                             (N'eth0', N'AA:BB:CC:DD:EE:08', N'Up', 4),
+                                                                             (N'eth1', N'AA:BB:CC:DD:EE:09', N'Down', 4),
+                                                                             (N'eth0', N'AA:BB:CC:DD:EE:10', N'Up', 5),
+                                                                             (N'GigabitEthernet1/0/1', N'AA:BB:CC:DD:EE:11', N'Up', 6),
+                                                                             (N'GigabitEthernet1/0/24', N'AA:BB:CC:DD:EE:12', N'Up', 6),
+                                                                             (N'Port 1', N'AA:BB:CC:DD:EE:13', N'Up', 7),
+                                                                             (N'Ethernet', N'AA:BB:CC:DD:EE:14', N'Up', 8),
+                                                                             (N'Wi-Fi', N'AA:BB:CC:DD:EE:15', N'Up', 9),
+                                                                             (N'Ethernet', N'AA:BB:CC:DD:EE:16', N'Up', 10),
+                                                                             (N'Ethernet', N'AA:BB:CC:DD:EE:17', N'Up', 11),
+                                                                             (N'LAN', N'AA:BB:CC:DD:EE:18', N'Up', 12),
+                                                                             (N'eth0', N'AA:BB:CC:DD:EE:19', N'Up', 13),
                                                                              (N'ether1', N'AA:BB:CC:DD:EE:20', N'Up', 17);
+GO
 
--- =======================================================================
--- 5. INSERT DỮ LIỆU CÁC BẢNG MỨC CUỐI (IP, Lịch sử, Kết nối)
--- =======================================================================
-
+-- 2. CHÈN DỮ LIỆU BẢNG CONNECTION (20 dòng - Sử dụng port_start và port_end)
 INSERT INTO CONNECTION (port_start, port_end, cable_type) VALUES
-                                                              (1, 6, N'Cáp mạng Cat6'),         -- Router G0/0/0 nối Firewall WAN1
+                                                              (1, 6, N'Cáp mạng Cat6'),          -- Router G0/0/0 nối Firewall WAN1
                                                               (2, 3, N'Cáp quang Single-mode'),  -- Router G0/0/1 nối Switch Core Eth1/1
                                                               (7, 4, N'Cáp quang Multi-mode'),   -- Firewall LAN1 nối Switch Core Eth1/2
                                                               (5, 12, N'Cáp quang Multi-mode'),  -- Switch Core Eth1/24 nối Switch Tầng 2 G1/0/24
@@ -161,27 +173,40 @@ INSERT INTO CONNECTION (port_start, port_end, cable_type) VALUES
                                                               (10, 11, N'Cáp mạng Cat6'),        -- Test connection
                                                               (13, 15, N'Cáp mạng Cat6'),        -- Test connection
                                                               (16, 18, N'Cáp mạng Cat5e');       -- Test connection
+GO
 
-INSERT INTO IP_ADDRESS (ip_address, ip_state, subnet_id, interface_id) VALUES
-                                                                           (N'192.168.10.1', N'Active', 1, 1), (N'10.0.0.1', N'Active', 20, 2),
-                                                                           (N'10.0.0.2', N'Active', 20, 3), (N'10.0.0.3', N'Active', 20, 4),
-                                                                           (N'192.168.10.254', N'Active', 1, 6), (N'10.10.100.10', N'Active', 10, 8),
-                                                                           (N'10.10.100.11', N'Active', 10, 10), (N'192.168.10.50', N'Active', 1, 14),
-                                                                           (N'192.168.50.15', N'Active', 5, 15), (N'192.168.40.20', N'Active', 4, 16),
-                                                                           (N'10.10.110.5', N'Active', 11, 17), (N'10.10.120.5', N'Active', 12, 18),
-                                                                           (N'192.168.10.100', N'Active', 1, 19), (N'192.168.20.1', N'Available', 2, NULL),
-                                                                           (N'192.168.20.2', N'Available', 2, NULL), (N'192.168.20.3', N'Available', 2, NULL),
-                                                                           (N'192.168.30.1', N'Available', 3, NULL), (N'192.168.30.2', N'Available', 3, NULL),
-                                                                           (N'10.10.100.12', N'Reserved', 10, NULL), (N'10.10.100.13', N'Reserved', 10, NULL);
+INSERT INTO IP_ADDRESS (ip_address_id, ip_state, subnet_id, interface_id) VALUES
+                                                                              (N'192.168.10.1', N'Active', 1, 1), (N'10.0.0.1', N'Active', 20, 2),
+                                                                              (N'10.0.0.2', N'Active', 20, 3), (N'10.0.0.3', N'Active', 20, 4),
+                                                                              (N'192.168.10.254', N'Active', 1, 6), (N'10.10.100.10', N'Active', 10, 8),
+                                                                              (N'10.10.100.11', N'Active', 10, 10), (N'192.168.10.50', N'Active', 1, 14),
+                                                                              (N'192.168.50.15', N'Active', 5, 15), (N'192.168.40.20', N'Active', 4, 16),
+                                                                              (N'10.10.110.5', N'Active', 11, 17), (N'10.10.120.5', N'Active', 12, 18),
+                                                                              (N'192.168.10.100', N'Active', 1, 19), (N'192.168.20.1', N'Available', 2, NULL),
+                                                                              (N'192.168.20.2', N'Available', 2, NULL), (N'192.168.20.3', N'Available', 2, NULL),
+                                                                              (N'192.168.30.1', N'Available', 3, NULL), (N'192.168.30.2', N'Available', 3, NULL),
+                                                                              (N'10.10.100.12', N'Reserved', 10, NULL), (N'10.10.100.13', N'Reserved', 10, NULL);
 
-INSERT INTO IP_HISTORY (ip_address_id, mac_address, lease_time, reset_time) VALUES
-                                                                                (8, N'AA:BB:CC:DD:EE:14', '2023-01-10 08:00:00', NULL), (9, N'AA:BB:CC:DD:EE:15', '2023-02-15 08:30:00', NULL),
-                                                                                (10, N'AA:BB:CC:DD:EE:16', '2023-03-20 09:00:00', NULL), (14, N'FF:EE:DD:CC:BB:01', '2023-04-01 08:00:00', '2023-04-01 17:00:00'),
-                                                                                (15, N'FF:EE:DD:CC:BB:02', '2023-04-02 08:15:00', '2023-04-02 17:30:00'), (16, N'FF:EE:DD:CC:BB:03', '2023-04-03 07:45:00', '2023-04-03 18:00:00'),
-                                                                                (17, N'FF:EE:DD:CC:BB:04', '2023-04-04 08:30:00', '2023-04-04 16:45:00'), (18, N'FF:EE:DD:CC:BB:05', '2023-04-05 09:10:00', '2023-04-05 17:20:00'),
-                                                                                (14, N'FF:EE:DD:CC:BB:06', '2023-04-06 08:05:00', '2023-04-06 17:15:00'), (15, N'FF:EE:DD:CC:BB:07', '2023-04-07 08:20:00', '2023-04-07 18:30:00'),
-                                                                                (16, N'FF:EE:DD:CC:BB:08', '2023-04-08 07:55:00', '2023-04-08 16:50:00'), (17, N'FF:EE:DD:CC:BB:09', '2023-04-09 08:40:00', '2023-04-09 17:40:00'),
-                                                                                (18, N'FF:EE:DD:CC:BB:10', '2023-04-10 09:25:00', '2023-04-10 18:10:00'), (14, N'FF:EE:DD:CC:BB:11', '2023-04-11 08:10:00', '2023-04-11 17:05:00'),
-                                                                                (15, N'FF:EE:DD:CC:BB:12', '2023-04-12 08:35:00', '2023-04-12 17:55:00'), (16, N'FF:EE:DD:CC:BB:13', '2023-04-13 07:50:00', '2023-04-13 16:35:00'),
-                                                                                (17, N'FF:EE:DD:CC:BB:14', '2023-04-14 08:45:00', '2023-04-14 18:25:00'), (18, N'FF:EE:DD:CC:BB:15', '2023-04-15 09:15:00', '2023-04-15 17:35:00'),
-                                                                                (14, N'FF:EE:DD:CC:BB:16', '2023-04-16 08:25:00', '2023-04-16 17:45:00'), (15, N'FF:EE:DD:CC:BB:17', '2023-04-17 08:50:00', '2023-04-17 18:15:00');
+-- [SỬA]: Đổi reset_time thành recall_time
+INSERT INTO IP_HISTORY (ip_address_id, mac_address, lease_time, recall_time) VALUES
+                                                                                 ('192.168.10.50', N'AA:BB:CC:DD:EE:14', '2023-01-10 08:00:00', NULL),
+                                                                                 ('192.168.50.15', N'AA:BB:CC:DD:EE:15', '2023-02-15 08:30:00', NULL),
+                                                                                 ('192.168.40.20', N'AA:BB:CC:DD:EE:16', '2023-03-20 09:00:00', NULL),
+                                                                                 ('192.168.20.1', N'FF:EE:DD:CC:BB:01', '2023-04-01 08:00:00', '2023-04-01 17:00:00'),
+                                                                                 ('192.168.20.2', N'FF:EE:DD:CC:BB:02', '2023-04-02 08:15:00', '2023-04-02 17:30:00'),
+                                                                                 ('192.168.20.3', N'FF:EE:DD:CC:BB:03', '2023-04-03 07:45:00', '2023-04-03 18:00:00'),
+                                                                                 ('192.168.30.1', N'FF:EE:DD:CC:BB:04', '2023-04-04 08:30:00', '2023-04-04 16:45:00'),
+                                                                                 ('192.168.30.2', N'FF:EE:DD:CC:BB:05', '2023-04-05 09:10:00', '2023-04-05 17:20:00'),
+                                                                                 ('192.168.20.1', N'FF:EE:DD:CC:BB:06', '2023-04-06 08:05:00', '2023-04-06 17:15:00'),
+                                                                                 ('192.168.20.2', N'FF:EE:DD:CC:BB:07', '2023-04-07 08:20:00', '2023-04-07 18:30:00'),
+                                                                                 ('192.168.20.3', N'FF:EE:DD:CC:BB:08', '2023-04-08 07:55:00', '2023-04-08 16:50:00'),
+                                                                                 ('192.168.30.1', N'FF:EE:DD:CC:BB:09', '2023-04-09 08:40:00', '2023-04-09 17:40:00'),
+                                                                                 ('192.168.30.2', N'FF:EE:DD:CC:BB:10', '2023-04-10 09:25:00', '2023-04-10 18:10:00'),
+                                                                                 ('192.168.20.1', N'FF:EE:DD:CC:BB:11', '2023-04-11 08:10:00', '2023-04-11 17:05:00'),
+                                                                                 ('192.168.20.2', N'FF:EE:DD:CC:BB:12', '2023-04-12 08:35:00', '2023-04-12 17:55:00'),
+                                                                                 ('192.168.20.3', N'FF:EE:DD:CC:BB:13', '2023-04-13 07:50:00', '2023-04-13 16:35:00'),
+                                                                                 ('192.168.30.1', N'FF:EE:DD:CC:BB:14', '2023-04-14 08:45:00', '2023-04-14 18:25:00'),
+                                                                                 ('192.168.30.2', N'FF:EE:DD:CC:BB:15', '2023-04-15 09:15:00', '2023-04-15 17:35:00'),
+                                                                                 ('192.168.20.1', N'FF:EE:DD:CC:BB:16', '2023-04-16 08:25:00', '2023-04-16 17:45:00'),
+                                                                                 ('192.168.20.2', N'FF:EE:DD:CC:BB:17', '2023-04-17 08:50:00', '2023-04-17 18:15:00');
+

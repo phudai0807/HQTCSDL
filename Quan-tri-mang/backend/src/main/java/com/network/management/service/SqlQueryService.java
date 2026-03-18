@@ -57,7 +57,7 @@ public class SqlQueryService {
 
             return SqlQueryResponse.builder()
                     .success(true)
-                    .message("✅ Truy vấn thành công!")
+                    .message("Truy vấn thành công!")
                     .columns(columns)
                     .data(results)
                     .rowCount(results.size())

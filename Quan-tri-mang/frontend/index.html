@@ -16,41 +16,34 @@
         <aside>
             <h3>Cấu trúc CSDL</h3>
             <div class="db-tree">
-                
-                <div class="db-category">1. Master Data</div>
                 <details>
-                    <summary>📄 DEVICE_TYPE</summary>
+                    <summary>📄 BUILDING</summary>
                     <ul class="columns">
-                        <li><span class="badge pk">PK</span> device_type_id</li>
-                        <li>type_name</li>
-                        <li>description</li>
+                        <li><span class="badge pk">PK</span> building_id</li>
+                        <li>building_name</li>
                     </ul>
                 </details>
+
                 <details>
-                    <summary>📄 VENDOR</summary>
+                    <summary>📄 CONNECTION</summary>
                     <ul class="columns">
-                        <li><span class="badge pk">PK</span> vendor_id</li>
-                        <li>vendor_name</li>
-                        <li>website_support</li>
+                        <li><span class="badge pk">PK</span> connection_id</li>
+                        <li><span class="badge fk">FK</span> port_start</li>
+                        <li><span class="badge fk">FK</span> port_end</li>
+                        <li>cable_type</li>
                     </ul>
                 </details>
+
                 <details>
-                    <summary>📄 SUPPLIER</summary>
+                    <summary>📄 CONTACT_PERSON</summary>
                     <ul class="columns">
-                        <li><span class="badge pk">PK</span> supplier_id</li>
-                        <li>supplier_name</li>
-                        <li>sales_name</li>
-                        <li>supplier_phone</li>
+                        <li><span class="badge pk">PK</span> contact_id</li>
+                        <li> name</li>
+                        <li> phone</li>
+                        <li><span class="badge fk">FK</span>supplier_id</li>
                     </ul>
                 </details>
-                <details>
-                    <summary>📄 LOCATION</summary>
-                    <ul class="columns">
-                        <li><span class="badge pk">PK</span> location_id</li>
-                        <li>location_name</li>
-                        <li>floor_number</li>
-                    </ul>
-                </details>
+
                 <details>
                     <summary>📄 DEPARTMENT</summary>
                     <ul class="columns">
@@ -60,71 +53,49 @@
                     </ul>
                 </details>
 
-                <div class="db-category">2. Mạng Logic (IPAM)</div>
                 <details>
-                    <summary>📄 VLAN</summary>
+                    <summary>📄 DETAILED_LOCATION</summary>
                     <ul class="columns">
-                        <li><span class="badge pk">PK</span> VLAN_ID</li>
-                        <li>TENVLAN</li>
-                    </ul>
-                </details>
-                <details>
-                    <summary>📄 SUBNET</summary>
-                    <ul class="columns">
-                        <li><span class="badge pk">PK</span> Subnet_ID</li>
-                        <li><span class="badge fk">FK</span> VLAN_ID</li>
-                        <li>DiaChiMang</li>
-                        <li>SubnetMask</li>
-                        <li>Gateway</li>
-                    </ul>
-                </details>
-                <details>
-                    <summary>📄 IP_ADDRESS</summary>
-                    <ul class="columns">
-                        <li><span class="badge pk">PK</span> IP_Address_id</li>
-                        <li><span class="badge fk">FK</span> Subnet_ID</li>
-                        <li>ip_value</li>
-                        <li>TRANGTHAI</li>
+                        <li><span class="badge pk">PK</span> detailed_location_id</li>
+                        <li>room_name</li>
+                        <li><span class="badge fk">FK</span>floor_id</li>
                     </ul>
                 </details>
 
-                <div class="db-category">3. Thiết bị & Kết nối</div>
                 <details>
                     <summary>📄 DEVICE</summary>
                     <ul class="columns">
                         <li><span class="badge pk">PK</span> device_id</li>
-                        <li><span class="badge fk">FK</span> device_type_id</li>
-                        <li><span class="badge fk">FK</span> vendor_id</li>
-                        <li><span class="badge fk">FK</span> supplier_id</li>
-                        <li><span class="badge fk">FK</span> location_id</li>
-                        <li>MAC_Address</li>
                         <li>hostname</li>
-                        <li>Serial_Number</li>
                         <li>device_status</li>
-                    </ul>
-                </details>
-                <details>
-                    <summary>📄 INTERFACE</summary>
-                    <ul class="columns">
-                        <li><span class="badge pk">PK</span> interface_id</li>
-                        <li><span class="badge fk">FK</span> device_id</li>
-                        <li><span class="badge fk">FK</span> IP_Address_id</li>
-                        <li>interface_name</li>
-                        <li>MAC_Port</li>
-                        <li>Port_status</li>
-                    </ul>
-                </details>
-                <details>
-                    <summary>📄 CONNECTION</summary>
-                    <ul class="columns">
-                        <li><span class="badge pk">PK</span> connection_id</li>
-                        <li><span class="badge fk">FK</span> Port_start</li>
-                        <li><span class="badge fk">FK</span> Port_end</li>
-                        <li>Cable_type</li>
+                        <li>serial_Number</li>
+                        <li><span class="badge fk">FK</span> device_type_id</li>
+                        <li><span class="badge fk">FK</span> manufacturer_id</li>
+                        <li><span class="badge fk">FK</span> supplier_id</li>
+                        <li><span class="badge fk">FK</span> detailed_location_id</li>
                     </ul>
                 </details>
 
-                <div class="db-category">4. Vận hành & Lịch sử</div>
+                <details>
+                    <summary>📄 DEVICE_ALLOCATION</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> device_allocation_id</li>
+                        <li>recall_date</li>
+                        <li>actived_date</li>
+                        <li><span class="badge fk">FK</span> employee_id</li>
+                        <li><span class="badge fk">FK</span> device_id</li>
+                    </ul>
+                </details>
+
+                <details>
+                    <summary>📄 DEVICE_TYPE</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> device_type_id</li>
+                        <li>type_name</li>
+                        <li>description</li>
+                    </ul>
+                </details>
+
                 <details>
                     <summary>📄 EMPLOYEE</summary>
                     <ul class="columns">
@@ -134,16 +105,49 @@
                         <li>employee_name</li>
                     </ul>
                 </details>
+
+
                 <details>
-                    <summary>📄 DEVICE_ALLOCATION</summary>
+                    <summary>📄 FLOOR</summary>
                     <ul class="columns">
-                        <li><span class="badge pk">PK</span> device_allocation_id</li>
-                        <li><span class="badge fk">FK</span> employee_id</li>
-                        <li><span class="badge fk">FK</span> device_id</li>
-                        <li>NgayGiao</li>
-                        <li>NgayThuHoi</li>
+                        <li><span class="badge pk">PK</span> floor_id</li>
+                        <li><span class="badge fk">FK</span> building_id</li>
+                        <li>floor_number</li>
                     </ul>
                 </details>
+
+                <details>
+                    <summary>📄 INTERFACE</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> interface_id</li>
+                        <li><span class="badge fk">FK</span> device_id</li>
+                        <li>interface_name</li>
+                        <li>mac_port</li>
+                        <li>port_status</li>
+                    </ul>
+                </details>
+
+                <details>
+                    <summary>📄 IP_ADDRESS</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> ip_address_id</li>
+                        <li><span class="badge fk">FK</span> interface_id</li>
+                        <li><span class="badge fk">FK</span> subnet_id</li>
+                        <li>ip_state</li>
+                    </ul>
+                </details>
+
+                <details>
+                    <summary>📄 IP_HISTORY</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> ip_history_id</li>
+                        <li><span class="badge fk">FK</span> ip_address_id</li>
+                        <li>mac_address</li>
+                        <li>lease_time</li>
+                        <li>recall_time</li>
+                    </ul>
+                </details>
+
                 <details>
                     <summary>📄 MAINTENANCE_LOG</summary>
                     <ul class="columns">
@@ -154,17 +158,45 @@
                         <li>maintenance_employee</li>
                     </ul>
                 </details>
+
                 <details>
-                    <summary>📄 IP_HISTORY</summary>
+                    <summary>📄 MANUFACTURER</summary>
                     <ul class="columns">
-                        <li><span class="badge pk">PK</span> ip_history_id</li>
-                        <li><span class="badge fk">FK</span> IP_Address_id</li>
-                        <li>MAC_Address</li>
-                        <li>ThoiGianCap</li>
-                        <li>ThoiGianThuHoi</li>
+                        <li><span class="badge pk">PK</span> manufacturer_id</li>
+                        <li>manufacturer_name</li>
+                        <li>website_support</li>
                     </ul>
                 </details>
 
+                <details>
+                    <summary>📄 SUBNET</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> subnet_id</li>
+                        <li><span class="badge fk">FK</span> vlan_id</li>
+                        <li>network_address</li>
+                        <li>subnetmask</li>
+                        <li>gateway</li>
+                    </ul>
+                </details>
+
+                <details>
+                    <summary>📄 SUPPLIER</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> supplier_id</li>
+                        <li>supplier_name</li>
+                        <li>supplier_phone</li>
+                    </ul>
+                </details>
+                
+                <details>
+                    <summary>📄 VLAN</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> vlan_id</li>
+                        <li>vlan_name</li>
+                        <li>vlan_tag</li>
+                    </ul>
+                </details>
+                
             </div>
         </aside>
 

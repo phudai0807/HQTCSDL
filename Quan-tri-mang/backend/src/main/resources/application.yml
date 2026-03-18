@@ -3,7 +3,7 @@ spring:
     name: network-management
 
   datasource:
-    url: jdbc:sqlserver://localhost:1433;databaseName=IT_Asset_Management;encrypt=true;trustServerCertificate=true
+    url: jdbc:sqlserver://localhost:1433;databaseName=QL_Internet;encrypt=true;trustServerCertificate=true
     username: sa
     password: YourPassword123
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver

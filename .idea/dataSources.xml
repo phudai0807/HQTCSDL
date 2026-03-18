@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="@localhost" uuid="0708be96-53d9-40f6-946b-e3d4d6984462">
+    <data-source source="LOCAL" name="@localhost" uuid="b673d5fc-a98c-49a6-9583-ebf051a57305">
       <driver-ref>sqlserver.ms</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>com.microsoft.sqlserver.jdbc.SQLServerDriver</jdbc-driver>
@@ -12,9 +12,6 @@
         <property name="com.intellij.clouds.kubernetes.db.container.port" />
       </jdbc-additional-properties>
       <working-dir>$ProjectFileDir$</working-dir>
-      <driver-properties>
-        <property name="trustServerCertificate" value="true" />
-      </driver-properties>
     </data-source>
   </component>
 </project>
