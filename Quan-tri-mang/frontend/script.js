@@ -12,28 +12,7 @@ executeBtn.addEventListener('click', async function() {
     const query = sqlInput.value.trim();
 
     if (!query) {
-        resultHead.innerHTML = '';
-        resultBody.innerHTML = `
-            <tr>
-                <td style="text-align: center; color: #d32f2f; padding: 20px; font-weight: bold;">
-                    ⚠️ Vui lòng nhập câu lệnh SQL trước khi thực thi!
-                </td>
-            </tr>
-        `;
-        return;
-    }
-
-    const upperQuery = query.toUpperCase();
-
-    if (upperQuery.includes('DROP') || upperQuery.includes('DELETE') || upperQuery.includes('UPDATE') || upperQuery.includes('INSERT') || upperQuery.includes('ALTER')) {
-        resultHead.innerHTML = '';
-        resultBody.innerHTML = `
-            <tr>
-                <td style="text-align: center; color: #d32f2f; padding: 20px; font-weight: bold; background-color: #fee2e2;">
-                    ❌ LỖI: Câu lệnh không phù hợp! Hệ thống chỉ hỗ trợ truy vấn bằng lệnh SELECT.
-                </td>
-            </tr>
-        `;
+        displayMessage('⚠️ Vui lòng nhập câu lệnh SQL trước khi thực thi!', 'warning');
         return;
     }
 
@@ -52,27 +31,30 @@ executeBtn.addEventListener('click', async function() {
 
         const responseData = await response.json();
 
+        // Kiểm tra lỗi HTTP (400, 500...)
         if (!response.ok) {
             throw new Error(responseData.message || responseData.error || 'Lỗi thực thi từ SQL Server');
         }
 
-        let dataList = responseData.data || responseData.results || responseData.rows || responseData;
-
-        if (!Array.isArray(dataList)) {
-            dataList = [dataList];
+        // Kiểm tra lỗi từ Backend trả về (ví dụ lỗi sai cú pháp SQL)
+        if (responseData.success === false) {
+             throw new Error(responseData.message || 'Lỗi truy vấn SQL');
         }
 
-        buildDynamicTable(dataList);
+        // XỬ LÝ KẾT QUẢ HIỂN THỊ
+        let dataList = responseData.data;
+
+        // Nếu có dữ liệu trả về -> Vẽ bảng (Dành cho SELECT)
+        if (dataList && Array.isArray(dataList) && dataList.length > 0) {
+            buildDynamicTable(dataList);
+        } 
+        // Nếu không có dữ liệu bảng -> Hiển thị thông báo (Dành cho UPDATE/INSERT/DELETE)
+        else {
+            displayMessage('✅ ' + (responseData.message || 'Thực thi thành công, không có dữ liệu trả về.'), 'success');
+        }
 
     } catch (error) {
-        resultHead.innerHTML = '';
-        resultBody.innerHTML = `
-            <tr>
-                <td style="text-align: center; color: #d32f2f; padding: 20px; font-weight: bold; background-color: #fee2e2;">
-                    ❌ GIAO TIẾP THẤT BẠI: ${error.message}
-                </td>
-            </tr>
-        `;
+        displayMessage(`❌ THẤT BẠI: ${error.message}`, 'error');
     } finally {
         loadingDiv.style.display = 'none';
         tableContainer.style.display = 'block';
@@ -82,25 +64,41 @@ executeBtn.addEventListener('click', async function() {
 
 resetBtn.addEventListener('click', function() {
     sqlInput.value = '';
-    resultHead.innerHTML = '';
-    resultBody.innerHTML = `
-        <tr>
-            <td style="text-align: center; color: #888; padding: 20px;">
-                Chưa có dữ liệu. Hãy nhập lệnh SQL và nhấn Thực thi.
-            </td>
-        </tr>
-    `;
+    displayMessage('Chưa có dữ liệu. Hãy nhập lệnh SQL và nhấn Thực thi.', 'neutral');
     sqlInput.focus();
 });
 
+// Hàm hỗ trợ hiển thị thông báo thay vì vẽ bảng
+function displayMessage(message, type) {
+    resultHead.innerHTML = '';
+    
+    let bgColor = 'transparent';
+    let textColor = '#888'; // neutral
+
+    if (type === 'error') {
+        bgColor = '#fee2e2'; // đỏ nhạt
+        textColor = '#d32f2f'; // đỏ đậm
+    } else if (type === 'success') {
+        bgColor = '#e8f5e9'; // xanh lá nhạt
+        textColor = '#2e7d32'; // xanh lá đậm
+    } else if (type === 'warning') {
+        bgColor = '#fff3e0'; // cam nhạt
+        textColor = '#e65100'; // cam đậm
+    }
+
+    resultBody.innerHTML = `
+        <tr>
+            <td style="text-align: center; color: ${textColor}; padding: 20px; font-weight: bold; background-color: ${bgColor}; border-radius: 4px;">
+                ${message}
+            </td>
+        </tr>
+    `;
+}
+
+// Hàm vẽ bảng động (Giữ nguyên logic của bạn)
 function buildDynamicTable(data) {
     resultHead.innerHTML = '';
     resultBody.innerHTML = '';
-
-    if (!data || data.length === 0 || Object.keys(data[0]).length === 0) {
-        resultBody.innerHTML = '<tr><td style="text-align:center;">Truy vấn thành công nhưng không có bản ghi nào.</td></tr>';
-        return;
-    }
 
     const columns = Object.keys(data[0]);
 

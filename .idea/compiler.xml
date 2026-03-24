@@ -10,6 +10,9 @@
         <module name="network-management.main" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="network-management.test" target="21" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">

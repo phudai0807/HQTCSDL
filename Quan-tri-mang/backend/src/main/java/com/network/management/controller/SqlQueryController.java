@@ -30,7 +30,7 @@ public class SqlQueryController {
             @Valid @RequestBody SqlQueryRequest request) {
 
         log.info("Received SQL query request");
-        SqlQueryResponse response = sqlQueryService.executeQuery(request.getQuery());
+        SqlQueryResponse response = sqlQueryService.executeDynamicQuery(request.getQuery());
         return ResponseEntity.ok(response);
     }
 

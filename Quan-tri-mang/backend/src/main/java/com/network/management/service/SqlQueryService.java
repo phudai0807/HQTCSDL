@@ -10,63 +10,42 @@ import java.sql.ResultSetMetaData;
 import java.util.*;
 
 @Service
-@RequiredArgsConstructor
 @Slf4j
 public class SqlQueryService {
 
     private final JdbcTemplate jdbcTemplate;
-    private final SqlValidationService validationService;
 
-    /**
-     * Execute SELECT query and return results as JSON
-     */
-    public SqlQueryResponse executeQuery(String query) {
-        long startTime = System.currentTimeMillis();
+    public SqlQueryService(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    public SqlQueryResponse executeDynamicQuery(String sql) {
+        SqlQueryResponse response = new SqlQueryResponse();
+        String upperSql = sql.trim().toUpperCase();
 
         try {
-            // Validate query first
-            validationService.validateQuery(query);
-
-            log.info("Executing query: {}", query);
-
-            // Execute query and map results
-            List<Map<String, Object>> results = jdbcTemplate.query(query, (rs, rowNum) -> {
-                Map<String, Object> row = new LinkedHashMap<>();
-                ResultSetMetaData metaData = rs.getMetaData();
-                int columnCount = metaData.getColumnCount();
-
-                for (int i = 1; i <= columnCount; i++) {
-                    String columnName = metaData.getColumnLabel(i);
-                    Object value = rs.getObject(i);
-                    row.put(columnName, value);
-                }
-
-                return row;
-            });
-
-            // Extract column names
-            List<String> columns = new ArrayList<>();
-            if (!results.isEmpty()) {
-                columns = new ArrayList<>(results.get(0).keySet());
+            if (upperSql.startsWith("SELECT")) {
+                // Xử lý truy vấn lấy dữ liệu
+                List<Map<String, Object>> result = jdbcTemplate.queryForList(sql);
+                response.setData(result);
+                response.setMessage("Truy vấn thành công.");
+            } else if (upperSql.startsWith("UPDATE") || upperSql.startsWith("INSERT") || upperSql.startsWith("DELETE")) {
+                // Xử lý truy vấn cập nhật/thêm/xóa dữ liệu
+                int rowsAffected = jdbcTemplate.update(sql);
+                response.setMessage("Thực thi thành công. Số dòng bị ảnh hưởng: " + rowsAffected);
+                // Không có data trả về
+                response.setData(null);
+            } else {
+                // Các lệnh DDL khác (CREATE, ALTER, DROP...)
+                jdbcTemplate.execute(sql);
+                response.setMessage("Câu lệnh đã được thực thi.");
             }
-
-            long executionTime = System.currentTimeMillis() - startTime;
-
-            log.info("Query executed successfully. Rows returned: {}, Time: {}ms",
-                     results.size(), executionTime);
-
-            return SqlQueryResponse.builder()
-                    .success(true)
-                    .message("Truy vấn thành công!")
-                    .columns(columns)
-                    .data(results)
-                    .rowCount(results.size())
-                    .executionTimeMs(executionTime)
-                    .build();
-
+            response.setSuccess(true);
         } catch (Exception e) {
-            log.error("Error executing query: {}", e.getMessage(), e);
-            throw e;
+            response.setSuccess(false);
+            response.setMessage("LỖI HỆ THỐNG: " + e.getMessage());
         }
+
+        return response;
     }
 }
